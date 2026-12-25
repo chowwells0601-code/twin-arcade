@@ -3,123 +3,255 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c1014">
-<meta name="description" content="选择 Grand Theft Gold 或翠绿精灵，直接在浏览器中试玩。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect fill='%230e1419' width='64' height='64' rx='14'/%3E%3Cpath fill='%23fbd586' d='M24 10Q25 31 44 34Q25 36 24 58Q22 36 4 34Q22 31 24 10'/%3E%3Cpath fill='%238de4bc' d='M46 5Q47 18 60 20Q47 21 46 35Q45 21 32 20Q45 18 46 5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="description" content="在双境游戏厅试玩《西部夺金》和《翠绿精灵》，支持手机、平板与电脑。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%0A%20%20%20%20%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2212%22%20fill%3D%22%23087afa%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M9.5%2016Q11%2012.2%2016%2012.2h12q5%200%206.5%203.8l3%2011.5c1.2%204.5-3.7%207.3-6.9%204L27.1%2028H16.9l-3.5%203.5c-3.2%203.3-8.1.5-6.9-4Z%22%20fill%3D%22white%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M12.8%2020.8h7m-3.5-3.5v7%22%20stroke%3D%22%23087afa%22%20stroke-width%3D%222.35%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%2226%22%20cy%3D%2222%22%20r%3D%221.65%22%20fill%3D%22%23087afa%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2218.5%22%20r%3D%221.65%22%20fill%3D%22%23087afa%22%2F%3E%0A%20%20%20%3C%2Fsvg%3E">
 <title>双境游戏厅 · Twin Arcade</title>
 <style>
+:root{--text:#19191d;--secondary:#686870;--blue:#0674ec;--line:#dfdfe5;--canvas:#f5f5f7;--gutter:clamp(24px,6.25vw,100px)}
 *{box-sizing:border-box}
-html{color:#fff5dc;background:#0c1014;color-scheme:dark}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;position:relative;isolation:isolate;
- padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
- font:1rem/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
- background:radial-gradient(ellipse 52% 70% at 23% 49%,#93451766,transparent 94%),radial-gradient(ellipse 51% 72% at 78% 48%,#0f603f68,transparent 98%),linear-gradient(#0b0e14,#101012 54%,#090d12)}
-body:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.56;
- background:radial-gradient(1px 1px at 10% 6%,#fad592,transparent),radial-gradient(1.3px 1.3px at 67% 70%,#ffc680b8,transparent),radial-gradient(1px 1px at 91% 53%,#faedd0bb,transparent),radial-gradient(1.4px 1.4px at 25% 64%,#fffff996,transparent);
- background-size:183px 159px,289px 233px,120px 297px,397px 361px}
-main{text-align:center;width:min(100%,990px,124vh);width:min(100%,990px,124svh)}
-header{margin-bottom:clamp(20px,3.8vh,40px)}
-.brand{display:flex;justify-content:center;align-items:center;gap:15px;color:#efc77f;font:600 .81rem/1.3 Georgia,serif;letter-spacing:.3em}
-.brand:before,.brand:after{content:"";height:8px;width:clamp(56px,8vw,100px);background:linear-gradient(90deg,transparent,#cb9a53) left center/calc(100% - 10px) 1px no-repeat,linear-gradient(45deg,transparent 28%,#ecc583 29% 71%,transparent 72%) right center/8px 8px no-repeat;clip-path:polygon(0 0,calc(100% - 8px) 0,calc(100% - 8px) 50%,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,calc(100% - 8px) 50%,calc(100% - 8px) 100%,0 100%)}
-.brand:after{transform:scaleX(-1)}
-h1{margin:.25em 0 0;font:700 clamp(2rem,4.9vh,3.125rem)/1.22 "Songti SC","STSong","Noto Serif SC","SimSun",serif;letter-spacing:.14em;text-indent:.14em;color:#ffefc8;text-shadow:0 2px 8px #170e02}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,36px)}
-a{position:relative;isolation:isolate;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
- --rim:#f8be72;--base:#271506;--top:#fff2c5;--glow:#eda845;--edge:#935019;--shine:#ffad5038;
- color:var(--base);background:#2e170f;border:1px solid var(--rim);box-shadow:0 20px 45px #0006,0 0 34px -9px var(--shine);transition:transform .25s,box-shadow .3s}
-#emerald{--rim:#92dfb7;--base:#022f21;--top:#e2ffd5;--glow:#69e2aa;--edge:#1f855c;--shine:#46da9738;background:#092919}
-a:focus-visible{outline:3px solid white;outline-offset:5px}
-a:before,a:after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;box-shadow:inset 0 0 28px #0e0705ad}
-a:after{inset:5px;border:1px solid #ffedb97a;border-radius:19px;box-shadow:none}
-img{position:absolute;display:block;pointer-events:none}
-.backdrop{inset:0;object-fit:cover;object-position:center top;width:100%;height:100%;z-index:-3}
-#emerald .backdrop{object-position:50% 46%}
-.hero{top:-3%;width:85%;left:5%;z-index:-2;filter:drop-shadow(0 5px 8px #0a190463)}
-.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 32%,#28120740 49%,#201009ea 82%,#140c08)}
-#emerald .shade{background:linear-gradient(transparent 28%,#092e1a50 49%,#06281be6 80%,#031810)}
-.logo{object-fit:contain;left:50%;bottom:18.5%;height:41%;width:72%;transform:translateX(-50%);filter:drop-shadow(0 5px 7px #0c0904ad)}
-#emerald .logo{height:32%;width:80%;bottom:20%}
-.play{display:flex;justify-content:center;gap:.72em;align-items:center;position:absolute;bottom:6.2%;left:50%;transform:translateX(-50%);min-height:clamp(46px,6vh,56px);width:46%;min-width:156px;white-space:nowrap;
- font-size:clamp(1rem,2vh,1.16rem);letter-spacing:.075em;font-weight:750;border-radius:40px;
- background:linear-gradient(var(--top),var(--glow));box-shadow:inset 0 1px 2px white,inset 0 0 0 4px #fff2,0 3px 0 var(--edge),0 7px 20px #080b0673,0 4px 26px var(--shine)}
-.play svg{width:.82em;height:.91em;fill:currentColor}
-footer{color:#c2beb5;letter-spacing:.06em;font-size:.875rem;margin-top:clamp(22px,3.8vh,42px)}
-footer span{color:#d7b77d;margin:0 .65em}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
- a:hover{transform:translateY(-5px);box-shadow:0 20px 48px #0008,0 0 42px var(--shine)}
- a:hover .play{filter:brightness(1.09)}
+html{background:var(--canvas);font:100%/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);-webkit-text-size-adjust:100%}
+body,h1,h2,p{margin:0}
+body{display:flex;min-height:100vh;min-height:100svh;flex-direction:column}
+svg,img{display:block;pointer-events:none}
+[hidden]{display:none!important}
+svg{flex:none}
+button,a{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{border:0;margin:0;padding:0;background:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #007aff;outline-offset:4px}
+.wrap{width:100%;max-width:calc(1200px + var(--gutter)*2);margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+header{background:#fff;border-bottom:1px solid #0001;padding-top:env(safe-area-inset-top)}
+.bar,.headline,.identity,.share,.views,.details,.notice,.copy,.close{display:flex;align-items:center}
+.bar,.headline{justify-content:space-between}
+.bar{height:76px}
+.identity{font-size:1.38rem;font-weight:750;letter-spacing:-.035em;gap:10px}
+.identity svg{width:41px;height:41px}
+.share{color:#176acf;gap:7px;min-height:44px;font-size:.95rem;font-weight:500}
+.share svg{width:21px;height:22px}
+main{padding-block:clamp(36px,6.3vh,74px) 44px}
+.headline{margin-bottom:25px}
+h1{font-size:clamp(1.875rem,2.75vw,2.5rem);font-weight:730;letter-spacing:-.035em;line-height:1.23}
+.views{background:#e7e7ec;border-radius:11px;padding:3px}
+.views button{display:grid;place-items:center;width:44px;height:32px;border-radius:8px;color:#74747c}
+.views button[aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 1px 4px #0002}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.15vw,32px)}
+.game{display:block;min-width:0;background:#fff;border-radius:21px;overflow:hidden;box-shadow:0 2px 6px #17284f06,0 6px 22px #17284f04}
+.art{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.92;background:#6b310e}
+.art>img,.art>.scene{position:absolute;user-select:none}
+.art .scene{inset:0}
+.scene img{position:absolute}
+#heist .scene{background:linear-gradient(115deg,#391c10,#bd6a23)}
+#heist .sky{width:70%;height:100%;object-fit:cover;object-position:center top;filter:saturate(.92)}
+#heist .figure{height:100%;width:74%;right:-2%;object-fit:cover;object-position:center top;
+ -webkit-mask-image:linear-gradient(90deg,transparent,black 26%);mask-image:linear-gradient(90deg,transparent,black 26%)}
+#heist .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#260d0659,transparent 65%),linear-gradient(0deg,#2d100f34,transparent 24%)}
+.title-art{width:46%;height:76%;object-fit:contain;left:3%;top:12%;filter:drop-shadow(0 5px 7px #19090088)}
+#emerald .art{background:#5a9e2c}
+#emerald .sky{width:100%;height:100%;object-fit:cover;object-position:50% 35%;filter:saturate(1.12)}
+#emerald .scene:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 42% 115% at 77% 58%,#fff599d6,transparent 90%),linear-gradient(90deg,#07391f33,transparent 70%)}
+#emerald .figure{width:67%;left:41%;top:-3%;z-index:2;filter:drop-shadow(0 3px 6px #422d1666)}
+#emerald .title-art{z-index:3;width:51%;left:3.5%;top:12%;filter:drop-shadow(0 5px 6px #12391188)}
+.details{padding:20px 22px;gap:15px}
+.icon{position:relative;flex:none;display:grid;place-items:center;width:62px;aspect-ratio:1;border-radius:23%;overflow:hidden;
+ background:radial-gradient(ellipse at 40% 15%,#d98332,#6f2c09 60%,#2e1304);box-shadow:inset 0 0 0 1px #0001}
+.icon img{width:99%;filter:drop-shadow(0 3px 3px #31100059)}
+#emerald .icon{background:radial-gradient(ellipse at 45% 16%,#d3f573,#309c4b 60%,#105a34)}
+#emerald .icon img{width:90%}
+.info{flex:1;min-width:0}
+h2{font-size:1.25rem;font-weight:650;line-height:1.35;letter-spacing:-.015em}
+.info p{font-size:.9375rem;line-height:1.45;margin-top:4px;color:var(--secondary)}
+.play{display:grid;place-items:center;background:#ebf3ff;color:#006ce4;border-radius:99px;min-height:38px;min-width:86px;font-weight:650;font-size:1rem}
+.games.list{display:block;background:#fff;border-radius:21px}
+.list .art{display:none}
+.list .game{box-shadow:none}
+.list .game+.game{position:relative}
+.list .game+.game:before{content:"";position:absolute;inset:0 22px auto 99px;height:1px;background:#00000014}
+footer{margin-top:auto}
+.notice{border-top:1px solid var(--line);justify-content:space-between;gap:10px;color:#73737d;font-size:.875rem;padding:22px 0 max(25px,env(safe-area-inset-bottom))}
+.notice p{display:flex;align-items:center;gap:7px}
+.notice .name{font-weight:500}
+dialog{border:0;border-radius:24px;max-width:min(360px,calc(100vw - 32px));width:100%;color:var(--text);text-align:center;padding:28px;box-shadow:0 20px 75px #1117}
+dialog::backdrop{background:#16192466;backdrop-filter:blur(5px)}
+.close{position:absolute;top:13px;right:13px;width:34px;height:34px;justify-content:center;border-radius:50%;background:#f3f3f6}
+dialog img{width:min(210px,100%);height:auto;margin:20px auto 10px}
+dialog p{color:var(--secondary);font-size:.9375rem;margin-bottom:20px}
+.copy{justify-content:center;width:100%;border-radius:12px;min-height:46px;background:#0571e4;color:white;font-weight:600}
+#address{font-size:.875rem;width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;margin-bottom:14px}
+@media(hover:hover){
+ .game:hover .play{background:var(--blue);color:white}
+ .share:hover{color:#074fa9}
+ .views button:hover{color:var(--blue)}
 }
-a:active .play{box-shadow:0 1px 0 var(--edge),0 2px 8px #0005;transform:translate(-50%,2px)}
-@media(max-width:700px) and (orientation:portrait){
- body{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));background:radial-gradient(ellipse at 28% 30%,#5928168a,transparent 55%),radial-gradient(ellipse at 70% 73%,#0d503e92,transparent 56%),#0b1014}
- main{width:min(100%,520px,53vh);width:min(100%,520px,53svh)}
- h1{font-size:clamp(1.8rem,4vh,2.4rem)}
- .brand{font-size:.75rem}
- nav{grid-template-columns:1fr;gap:clamp(16px,2.5vh,24px)}
- a{aspect-ratio:1.38}
- #heist .backdrop{width:80%;left:20%;object-position:50% 3%}
- #heist .shade{background:linear-gradient(90deg,#271309 19%,#301307c9 32%,transparent 67%),linear-gradient(transparent 65%,#190a0588)}
- #emerald .shade{background:linear-gradient(90deg,#072b1fe8,transparent 76%),linear-gradient(transparent 60%,#031e15a1)}
- .hero{width:68%;left:36%;top:2%}
- .logo,#emerald .logo{transform:none;width:48%;height:58%;left:4%;bottom:34%}
- #emerald .logo{width:51%;left:3%;bottom:29%}
- .play{bottom:12%;left:28%;width:41%;min-width:116px;min-height:42px;gap:.48em;font-size:.94rem}
- footer{font-size:.8125rem}
+@media(prefers-reduced-motion:no-preference){
+ .scene{transition:transform .42s cubic-bezier(.2,.5,.25,1)}
+ .play{transition:color .2s,background .2s}
+ @media(hover:hover){.game:hover .scene{transform:scale(1.035)}}
 }
-@media(max-width:700px) and (max-height:755px) and (orientation:portrait){
- body{padding-block:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom))}
- header{margin-bottom:16px}
- main{width:min(100%,52vh);width:min(100%,52svh)}
- a{aspect-ratio:1.46}
- footer{margin-top:17px}
+.game:active .play{color:white;background:#065fc3}
+@media(max-width:980px){
+ :root{--gutter:4vw}
+ .bar{height:66px}
+ .details{padding:16px;gap:11px}
+ .icon{width:49px}
+ .list .game+.game:before{left:76px;right:16px}
+ h2{font-size:1.09rem}
+ .info p{font-size:.875rem}
+ .play{min-width:70px;min-height:35px;font-size:.94rem}
 }
-@media(max-width:700px) and (max-height:605px) and (orientation:portrait){
- .brand{display:none}
- h1{margin:0}
+@media(max-width:740px){
+ :root{--gutter:clamp(14px,4.6vw,24px)}
+ .wrap{max-width:600px}
+ .bar{height:62px}
+ .identity{font-size:1.2rem;gap:8px}
+ .identity svg{width:35px;height:35px}
+ .share{font-size:.88rem;gap:5px}
+ .share svg{width:19px}
+ main{padding-block:25px 28px}
+ .headline{margin-bottom:17px}
+ h1{font-size:1.7rem}
+ .views button{width:39px;height:29px}
+ .games{grid-template-columns:1fr;gap:20px}
+ .game,.games.list{border-radius:18px}
+ .details{padding:14px 15px}
+ .list .game+.game:before{left:75px}
+ .notice{justify-content:center;font-size:.815rem;padding-top:17px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+ .notice .name{display:none}
 }
-@media(min-height:651px) and (max-height:789px) and (orientation:landscape){
- main{width:min(100%,118vh)}
+@media(max-width:360px){
+ .icon{width:43px}
+ .details{padding:12px;gap:9px}
+ .info p{font-size:.815rem}
+ .play{min-width:61px}
+ .list .game+.game:before{left:64px}
 }
-@media(max-height:650px) and (orientation:landscape){
- body{padding-block:12px}
- main{width:min(100%,112vh)}
- header{margin-bottom:12px}
- h1{font-size:1.55rem;margin:0}
- .brand{display:none}
- .play{min-height:36px;min-width:124px;font-size:.875rem;bottom:5%}
- .logo{bottom:21%}
- #emerald .logo{bottom:23%}
- footer{font-size:.8125rem;margin-top:14px}
-}
-@media(max-height:390px) and (orientation:landscape){
- main{width:min(100%,105vh)}
- h1{font-size:1.25rem}
- .play{min-height:32px;min-width:114px}
+@media(max-height:530px) and (min-width:600px) and (orientation:landscape){
+ :root{--gutter:4vw}
+ .wrap{max-width:none}
+ .bar{height:50px}
+ .identity{font-size:1.08rem}
+ .identity svg{width:31px;height:31px}
+ main{padding-block:12px 15px}
+ h1{font-size:1.38rem}
+ .headline{margin-bottom:12px}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .details{padding:10px 12px;gap:9px}
+ .icon{width:40px}
+ .info p{font-size:.8125rem;margin-top:1px}
+ .play{min-width:62px}
+ .list .game+.game:before{left:61px}
+ .notice{padding-block:13px}
 }
 </style>
 </head>
 <body>
-<main>
- <header>
-  <div class="brand" lang="en">TWIN ARCADE</div>
-  <h1>双境游戏厅</h1>
- </header>
- <nav aria-label="选择游戏">
-  <a id="heist" href="heist.html" aria-label="进入西部游戏 Grand Theft Gold">
-   <img class="backdrop" src="west-175ee2e68f27a3d4.webp" alt="">
-   <div class="shade"></div>
-   <img class="logo" src="gold-fd29e4153fb3febb.webp" alt="Grand Theft Gold">
-   <span class="play"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 2Q1 0 3 1L15 8Q16.6 9 15 10L3 17Q1 18 1 16Z"/></svg>进入游戏</span>
+<header>
+ <div class="wrap bar">
+  <div class="identity">
+   <svg viewBox="0 0 44 44" aria-hidden="true">
+    <rect width="44" height="44" rx="12" fill="#087afa"/>
+    <path d="M9.5 16Q11 12.2 16 12.2h12q5 0 6.5 3.8l3 11.5c1.2 4.5-3.7 7.3-6.9 4L27.1 28H16.9l-3.5 3.5c-3.2 3.3-8.1.5-6.9-4Z" fill="white"/>
+    <path d="M12.8 20.8h7m-3.5-3.5v7" stroke="#087afa" stroke-width="2.35" stroke-linecap="round"/>
+    <circle cx="26" cy="22" r="1.65" fill="#087afa"/><circle cx="30" cy="18.5" r="1.65" fill="#087afa"/>
+   </svg>
+   Twin Arcade
+  </div>
+  <button id="share" hidden class="share" type="button" aria-label="分享游戏厅" aria-haspopup="dialog">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.8 12 2.3l3.5 3.5M12 2.5V15M7 9H5.8A1.8 1.8 0 0 0 4 10.8v9.1c0 1 .8 1.8 1.8 1.8h12.4A1.8 1.8 0 0 0 20 20v-9.2A1.8 1.8 0 0 0 18.2 9H17"/></svg>
+   分享
+  </button>
+ </div>
+</header>
+<main class="wrap">
+ <div class="headline">
+  <h1>精选游戏</h1>
+  <div class="views" role="group" aria-label="展示方式" hidden>
+   <button type="button" aria-label="卡片视图" aria-pressed="true"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="7.8" height="7.8" rx="2"/><rect x="11.2" y="1" width="7.8" height="7.8" rx="2"/><rect x="1" y="11.2" width="7.8" height="7.8" rx="2"/><rect x="11.2" y="11.2" width="7.8" height="7.8" rx="2"/></svg></button>
+   <button type="button" aria-label="列表视图" aria-pressed="false"><svg viewBox="0 0 20 20" width="19" height="19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M2 4h.3M7 4h11M2 10h.3M7 10h11M2 16h.3M7 16h11"/></svg></button>
+  </div>
+ </div>
+ <nav class="games" aria-label="选择游戏">
+  <a class="game" id="heist" href="heist.html" aria-label="试玩西部夺金 Grand Theft Gold">
+   <div class="art">
+    <div class="scene"><img class="sky" src="sunset-262f9f02f0302d43.webp" alt=""><img class="figure" src="west-175ee2e68f27a3d4.webp" alt=""></div>
+    <img class="title-art" src="gold-fd29e4153fb3febb.webp" alt="Grand Theft Gold">
+   </div>
+   <div class="details">
+    <span class="icon"><img src="sheriff-a4b88e9c6d51ea4a.webp" alt=""></span>
+    <div class="info"><h2>西部夺金</h2><p>荒野枪战 · 双枪对决</p></div>
+    <span class="play">试玩</span>
+   </div>
   </a>
-  <a id="emerald" href="emerald.html" aria-label="进入翠绿精灵 Feathered Sprite">
-   <img class="backdrop" src="grove-4542fcec2dc2c2c9.webp" alt="">
-   <img class="hero" src="sprite-9d0a797879304c84.webp" alt="">
-   <div class="shade"></div>
-   <img class="logo" src="leaf-effc4db4249f48b2.webp" alt="Feathered Sprite">
-   <span class="play"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M1 2Q1 0 3 1L15 8Q16.6 9 15 10L3 17Q1 18 1 16Z"/></svg>进入游戏</span>
+  <a class="game" id="emerald" href="emerald.html" aria-label="试玩翠绿精灵 Feathered Sprite">
+   <div class="art">
+    <div class="scene"><img class="sky" src="grove-4542fcec2dc2c2c9.webp" alt=""><img class="figure" src="sprite-81cad50f31ab369e.webp" alt=""></div>
+    <img class="title-art" src="leaf-effc4db4249f48b2.webp" alt="Feathered Sprite">
+   </div>
+   <div class="details">
+    <span class="icon"><img src="clover-65300c2d4c02dd0f.webp" alt=""></span>
+    <div class="info"><h2>翠绿精灵</h2><p>魔法森林 · 连锁消除</p></div>
+    <span class="play">试玩</span>
+   </div>
   </a>
  </nav>
- <footer>仅供试玩<span>·</span>游戏积分无现金价值</footer>
 </main>
+<footer class="wrap">
+ <div class="notice">
+  <span class="name">双境游戏厅</span>
+  <p>仅供试玩，游戏积分无现金价值</p>
+ </div>
+</footer>
+<dialog aria-labelledby="share-heading">
+ <button class="close" aria-label="关闭" type="button"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="#535359" stroke-width="1.9" stroke-linecap="round"><path d="m5 5 10 10M5 15 15 5"/></svg></button>
+ <h2 id="share-heading">分享游戏厅</h2>
+ <img src="arcade-qr.png" alt="双境游戏厅网页二维码" width="210" height="210">
+ <p>手机扫码，直接试玩两款游戏</p>
+ <input id="address" value="https://chowwells0601-code.github.io/twin-arcade/" readonly hidden aria-label="游戏厅链接">
+ <button type="button" class="copy" aria-live="polite">复制链接</button>
+</dialog>
+<script>
+const views = document.querySelector('.views')
+const games = document.querySelector('.games')
+const [cards,list] = views.children
+function setList(enabled){
+  games.classList.toggle('list',enabled)
+  cards.setAttribute('aria-pressed',String(!enabled))
+  list.setAttribute('aria-pressed',String(enabled))
+}
+views.hidden=false
+try { setList(sessionStorage.getItem('twin-view')==='list') } catch {}
+views.addEventListener('click',event=>{
+  const target=event.target.closest('button')
+  if(!target)return
+  setList(target===list)
+  try{sessionStorage.setItem('twin-view',target===list?'list':'cards')}catch{}
+})
+const dialog=document.querySelector('dialog')
+const copy=dialog.querySelector('.copy')
+const address=document.querySelector('#address')
+const share=document.querySelector('#share')
+share.hidden=typeof dialog.showModal!=='function'
+share.onclick=()=>{
+  address.hidden=true
+  copy.textContent='复制链接'
+  dialog.showModal()
+}
+dialog.querySelector('.close').onclick=()=>dialog.close()
+dialog.onclick=e=>{
+  if(e.target!==dialog)return
+  const r=dialog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
+}
+copy.onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(address.value)
+    copy.textContent='链接已复制'
+  }catch{
+    address.hidden=false
+    address.focus()
+    address.select()
+    copy.textContent='请手动复制上方链接'
+  }
+}
+</script>
 </body>
 </html>
