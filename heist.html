@@ -489,7 +489,97 @@ function download(url,{logo,database,entries},start){
    requestAnimationFrame(()=>setTimeout(start,0))
   },0))
  }
- function request(){
+ // GitHub Pages serves the same immutable pack for every range. Probe with one
+// small piece before starting peers, since a CDN may reply 200 with all bytes.
+let useRanges = true
+function request(){
+ if(!useRanges){requestWhole();return}
+ useRanges=false
+ const parts=[],loaded=[],active=new Set()
+ let stopped=false,high=0
+ function finish(bytes){
+  stopped=true
+  for(const xhr of active)xhr.abort()
+  active.clear()
+  if(bytes?.size!==length){requestWhole();return}
+  cacheMedia(database,url,bytes).catch(()=>{})
+  install(bytes)
+ }
+ function piece(i,start,end,attempt=0){
+  return new Promise((resolve,reject)=>{
+   if(stopped){reject();return}
+   const xhr=new XMLHttpRequest()
+   let timer,settled=false
+   const done=()=>{
+    clearTimeout(timer)
+    active.delete(xhr)
+    settled=true
+   }
+   function retry(){
+    if(settled)return
+    done()
+    if(stopped||attempt>=2){reject();return}
+    setTimeout(()=>resolve(piece(i,start,end,attempt+1)),400*(attempt+1))
+   }
+   function watchdog(){
+    clearTimeout(timer)
+    timer=setTimeout(()=>{xhr.onabort=null;xhr.abort();retry()},15000)
+   }
+   function update(count){
+    loaded[i]=count
+    high=Math.max(high,loaded.reduce((a,b)=>a+b,0))
+    progress(Math.min(length*.995,high))
+    if(high>length*.8)prepareAudio()
+   }
+   active.add(xhr)
+   xhr.open('GET',url)
+   xhr.responseType='blob'
+   xhr.setRequestHeader('Range','bytes='+start+'-'+end)
+   if(refresh||attempt)xhr.setRequestHeader('Cache-Control','no-cache')
+   xhr.onprogress=e=>{watchdog();update(e.loaded)}
+   xhr.onerror=retry
+   xhr.onabort=()=>{done();reject()}
+   xhr.onload=()=>{
+    const data=xhr.response
+    if(xhr.status===200&&data?.size===length){
+     done();finish(data);resolve();return
+    }
+    if(xhr.status===404){done();reject();return}
+    if(xhr.status!==206||data?.size!==end-start+1||
+      xhr.getResponseHeader('Content-Range')!=='bytes '+start+'-'+end+'/'+length){
+     retry();return
+    }
+    done()
+    parts[i]=data
+    update(data.size)
+    resolve()
+   }
+   watchdog()
+   xhr.send()
+  })
+ }
+ async function load(){
+  const first=Math.min(length,192*1024)
+  const began=performance.now()
+  await piece(0,0,first-1)
+  if(stopped)return
+  // Fast routes need fewer round trips. Slow ones retry at most 1 MiB.
+  const size=performance.now()-began<850?4*1024*1024:1024*1024
+  let cursor=first,index=1
+  async function next(){
+   while(cursor<length&&!stopped){
+    const start=cursor
+    cursor=Math.min(length,start+size)
+    await piece(index++,start,cursor-1)
+   }
+  }
+  await Promise.all([next(),next(),next(),next()])
+  if(!stopped)finish(new Blob(parts))
+ }
+ load().catch(()=>{if(!stopped)finish(null)})
+}
+
+function requestWhole(){
   const xhr=new XMLHttpRequest()
   let watchdog
   function failed(){
